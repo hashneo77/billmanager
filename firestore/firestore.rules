@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // User profile documents
+    match /users/{userId} {
+      // Users can only read/write their own profile
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt']);
+
+      // Receipt documents
+      match /receipts/{receiptId} {
+        // Users can read their own receipts
+        allow read: if request.auth != null && request.auth.uid == userId;
+
+        // Only Cloud Functions (admin SDK) can create/update receipts
+        // Users can delete their own receipts
+        allow delete: if request.auth != null && request.auth.uid == userId;
+
+        // Line items subcollection
+        match /items/{itemId} {
+          // Users can read their own receipt items
+          allow read: if request.auth != null && request.auth.uid == userId;
+          // Only Cloud Functions can write items
+        }
+      }
+    }
+  }
+}

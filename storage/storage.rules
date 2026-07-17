@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Deny all access by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Receipt images: receipts/{userId}/{filename}
+    match /receipts/{userId}/{fileName} {
+      // Users can read their own receipt images
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Users can upload images to their own folder
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        // Must be an image
+        && request.resource.contentType.matches('image/.*')
+        // Max 10MB per image
+        && request.resource.size < 10 * 1024 * 1024;
+
+      // Users can delete their own images
+      allow delete: if request.auth != null && request.auth.uid == userId;
+
+      // No updates (overwriting) — upload a new file instead
+      allow update: if false;
+    }
+  }
+}

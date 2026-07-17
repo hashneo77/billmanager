@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm ls:*)",
+      "Bash(npx expo export:*)",
+      "Bash(npx firebase deploy:*)",
+      "Bash(npx firebase:*)",
+      "Bash(npm run build:*)"
+    ]
+  }
+}

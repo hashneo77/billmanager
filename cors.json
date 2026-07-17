@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://billmanager-eaf04.web.app", "http://localhost:8081", "http://localhost:8082", "http://localhost:19006"],
+    "method": ["GET", "POST", "PUT", "DELETE", "HEAD"],
+    "maxAgeSeconds": 3600,
+    "responseHeader": ["Content-Type", "Authorization", "Content-Length", "User-Agent", "x-goog-resumable"]
+  }
+]

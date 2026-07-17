@@ -1,0 +1,84 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+app/node_modules/
+
+# Build output
+functions/lib/
+app/.expo/
+app/dist/
+
+# Environment and secrets
+.env
+.env.local
+app/.env
+service-account.json
+**/service-account*.json
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+storage-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Expo
+app/*.jks
+app/*.p8
+app/*.p12
+app/*.mobileprovision
+
+# --- safety net (added) ---
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+.next/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*service-account*.json
+sa-key.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+!*.key.example
+
+# Firebase
+.firebase/
+
+# Expo / React Native
+.expo/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

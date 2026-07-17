@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Receipt Manager",
+    "slug": "receipt-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#1a1a2e"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.receiptmanager.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses your camera to scan receipts and barcodes."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1a2e"
+      },
+      "package": "com.receiptmanager.app",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Receipt Manager to access your camera to scan receipts."
+        }
+      ],
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow Receipt Manager to access your camera to scan barcodes."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}
